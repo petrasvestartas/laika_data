@@ -1,0 +1,2633 @@
+{
+    "curves_2d": [
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.5,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "46946f37-a028-469c-a303-507f24540151",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.5,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.5,
+                    0.5,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "4253c541-c8eb-4568-a4f9-946dbb46cbc6",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.5,
+                    0.5,
+                    0.0
+                ],
+                [
+                    0.00980392156862746,
+                    0.5,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "ffb2e483-599e-45a7-ad61-8b75d5635734",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.00980392156862746,
+                    0.5,
+                    0.0
+                ],
+                [
+                    0.00980392156862746,
+                    0.00980392156862746,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "8afdf34c-6db5-46ae-9532-705f624e755c",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.00980392156862746,
+                    0.00980392156862746,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.00980392156862746,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "73d97906-5e03-4840-bd11-6f9dd01bc855",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.00980392156862746,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "5120a462-1eb9-488b-b202-6861f82bf50c",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627453,
+                    0.009803921568627453,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.009803921568627453,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "07e58473-f1e7-4850-8aa9-bc3c23ea085e",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.009803921568627453,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.5,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "22ba0838-df1f-447e-ba53-b7cc61977acf",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.5,
+                    0.0
+                ],
+                [
+                    0.5,
+                    0.5,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "fc056127-9eb6-4dd4-bbfe-e270643954bf",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.5,
+                    0.5,
+                    0.0
+                ],
+                [
+                    0.5,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "1a138178-d4b0-4bf4-8cbb-ca7e2d08876c",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.5,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.009803921568627453,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "45de2fe2-ca50-467a-9fa9-274948c6db0b",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627453,
+                    0.009803921568627453,
+                    0.0
+                ],
+                [
+                    0.009803921568627453,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "407d6226-b0c1-4f84-859b-a0b5db213da4",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.962962962962963,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.962962962962963,
+                    0.009803921568627453,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "35d11875-6655-4ae0-8b4c-dd8376fc1073",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.962962962962963,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.03703703703703707,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "c1fb10a5-6558-4cea-b18f-f93cf90c5353",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.03703703703703707,
+                    0.009803921568627453,
+                    0.0
+                ],
+                [
+                    0.03703703703703707,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "0d48d1b9-67b2-44f7-a401-f0bb02b2c3a6",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.962962962962963,
+                    0.009803921568627453,
+                    0.0
+                ],
+                [
+                    0.03703703703703707,
+                    0.009803921568627453,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "0636cb0b-ad8c-4299-bf17-7ec210b84224",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.009803921568627453,
+                    0.019230769230769232,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "07456a3c-96c2-4296-8307-83b377f02212",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "0704c1ec-1200-4f61-a7c3-f4ce39e7914a",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627453,
+                    0.9807692307692306,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "2bd0996d-713e-4501-a345-2549aa4de069",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627453,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.009803921568627453,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "66ff3897-5a6d-4a1f-9c9e-539c6df16c01",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.009803921568627463,
+                    0.0
+                ],
+                [
+                    0.019230769230769232,
+                    0.9901960784313728,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "6872ef74-5ffb-4420-824d-ec319b98bba2",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.009803921568627463,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.009803921568627463,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "98dd8348-5ad5-49a3-8d4d-e3da28ab2bc4",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9807692307692306,
+                    0.9901960784313728,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.009803921568627463,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "40f7b833-5917-4cd9-98b8-a8609c40887d",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.9901960784313728,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.9901960784313728,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "a51117e6-de69-48b5-8024-92025ab6fc92",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313728,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.009803921568627463,
+                    0.019230769230769232,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "4f2c5c17-95c6-4eeb-8df4-d490d5e257bc",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313728,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.9901960784313728,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "8ab49d2b-f90f-4ec3-a456-05657568de27",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627463,
+                    0.9807692307692306,
+                    0.0
+                ],
+                [
+                    0.9901960784313728,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "e8d5f6a6-8a9f-474a-9ce9-de8c5cc6ef1e",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.009803921568627463,
+                    0.019230769230769232,
+                    0.0
+                ],
+                [
+                    0.009803921568627463,
+                    0.9807692307692306,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "b6068936-c871-4e68-b949-f436a6c9a27d",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.00980392156862746,
+                    0.0
+                ],
+                [
+                    0.019230769230769232,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "abcfd42a-6153-4165-b0b3-97fe41ce29da",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.00980392156862746,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.00980392156862746,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "cbcfd35e-4c53-4110-a0f6-c91b96863fc0",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9807692307692306,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.00980392156862746,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "9699775b-a202-4373-9707-e8003efe9582",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.019230769230769232,
+                    0.9901960784313726,
+                    0.0
+                ],
+                [
+                    0.9807692307692306,
+                    0.9901960784313726,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "5c2a03be-d41c-460b-849d-1b050525676a",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.00980392156862746,
+                    0.037037037037037035,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.037037037037037035,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "a31aeed1-3e66-4d61-9cb4-988cb069a676",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.037037037037037035,
+                    0.0
+                ],
+                [
+                    0.9901960784313726,
+                    0.962962962962963,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "04051d19-a3d6-489b-a3db-98ddf7957be8",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.9901960784313726,
+                    0.962962962962963,
+                    0.0
+                ],
+                [
+                    0.00980392156862746,
+                    0.962962962962963,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "b21ced67-104c-4da9-b44f-a113141982ce",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.00980392156862746,
+                    0.037037037037037035,
+                    0.0
+                ],
+                [
+                    0.00980392156862746,
+                    0.962962962962963,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "2ef09091-8e15-4c0e-be92-6f788104269d",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        }
+    ],
+    "curves_3d": [
+        {
+            "control_points": [
+                [
+                    0.0,
+                    4.0,
+                    0.0
+                ],
+                [
+                    2.0,
+                    4.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "e88bc34a-1c03-4abe-868a-aface6f9cb6e",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    4.0,
+                    0.0
+                ],
+                [
+                    2.0,
+                    2.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "3edeba36-6e98-46ea-9454-05083547b4de",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    2.0,
+                    0.0
+                ],
+                [
+                    4.0,
+                    2.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "a7916d7c-6003-4120-9262-c59cd9baf251",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    2.0,
+                    0.0
+                ],
+                [
+                    4.0,
+                    0.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "6e3c2be5-c7a8-42f9-a88d-b0542078668d",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "cd414b88-589c-411b-8234-26033661c52d",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.0,
+                    4.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "33f38cba-6bcf-4c81-8c7c-fb5c77fe41e0",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                [
+                    4.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "0e8a834d-6b4e-478e-ade1-f635be867c70",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    0.0,
+                    1.0
+                ],
+                [
+                    4.0,
+                    2.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "2a749169-39c0-48b9-a67e-4b94eb58d6d0",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    2.0,
+                    1.0
+                ],
+                [
+                    2.0,
+                    2.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "803d53c2-93d8-41f9-a5ba-9f0e6fd8bd47",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    2.0,
+                    1.0
+                ],
+                [
+                    2.0,
+                    4.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "83c7634d-0bd2-4f70-975c-67574da24391",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    4.0,
+                    1.0
+                ],
+                [
+                    0.0,
+                    4.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "84ffdb5e-341e-40e2-92c5-71898fcea7bb",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                2.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                [
+                    0.0,
+                    4.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "9b63c291-4b6a-484f-b295-7e831cf5ae7a",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                4.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    4.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "f4962c1c-7221-4fee-895c-1a8707d63e00",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "de9e401a-75f5-4a49-a87a-b9fa4ede7467",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    4.0,
+                    2.0,
+                    0.0
+                ],
+                [
+                    4.0,
+                    2.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "f99c5d45-9bb6-4cc3-bd28-0033241541c8",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    2.0,
+                    0.0
+                ],
+                [
+                    2.0,
+                    2.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "c5cd0b82-83f1-462b-bc46-e82cd22d2fb6",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    2.0,
+                    4.0,
+                    0.0
+                ],
+                [
+                    2.0,
+                    4.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "b4accbf4-9fdc-4769-9fb1-1fec712102ed",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                [
+                    0.0,
+                    4.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    4.0,
+                    1.0
+                ]
+            ],
+            "cv_count": 2,
+            "cv_stride": 3,
+            "dimension": 3,
+            "guid": "caa91603-ced2-483e-8165-84d55eeee9bb",
+            "is_rational": false,
+            "nurbsknots": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbscurve",
+            "order": 2,
+            "pointcolors": [],
+            "type": "NurbsCurve",
+            "width": 1.0
+        }
+    ],
+    "edges": [
+        {
+            "curve_3d_index": 0,
+            "degenerated": false,
+            "end_vertex": 1,
+            "pcurves": [
+                {
+                    "curve_2d_index": 0,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 28,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 6
+                }
+            ],
+            "start_vertex": 0,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 1,
+            "degenerated": false,
+            "end_vertex": 2,
+            "pcurves": [
+                {
+                    "curve_2d_index": 1,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 24,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 5
+                }
+            ],
+            "start_vertex": 1,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 2,
+            "degenerated": false,
+            "end_vertex": 3,
+            "pcurves": [
+                {
+                    "curve_2d_index": 2,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 20,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 4
+                }
+            ],
+            "start_vertex": 2,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 3,
+            "degenerated": false,
+            "end_vertex": 4,
+            "pcurves": [
+                {
+                    "curve_2d_index": 3,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 16,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 3
+                }
+            ],
+            "start_vertex": 3,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 4,
+            "degenerated": false,
+            "end_vertex": 5,
+            "pcurves": [
+                {
+                    "curve_2d_index": 4,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 12,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 2
+                }
+            ],
+            "start_vertex": 4,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 5,
+            "degenerated": false,
+            "end_vertex": 5,
+            "pcurves": [
+                {
+                    "curve_2d_index": 5,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 0
+                },
+                {
+                    "curve_2d_index": 32,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 7
+                }
+            ],
+            "start_vertex": 0,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 6,
+            "degenerated": false,
+            "end_vertex": 7,
+            "pcurves": [
+                {
+                    "curve_2d_index": 6,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 14,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 2
+                }
+            ],
+            "start_vertex": 6,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 7,
+            "degenerated": false,
+            "end_vertex": 8,
+            "pcurves": [
+                {
+                    "curve_2d_index": 7,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 18,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 3
+                }
+            ],
+            "start_vertex": 7,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 8,
+            "degenerated": false,
+            "end_vertex": 9,
+            "pcurves": [
+                {
+                    "curve_2d_index": 8,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 22,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 4
+                }
+            ],
+            "start_vertex": 8,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 9,
+            "degenerated": false,
+            "end_vertex": 10,
+            "pcurves": [
+                {
+                    "curve_2d_index": 9,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 26,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 5
+                }
+            ],
+            "start_vertex": 9,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 10,
+            "degenerated": false,
+            "end_vertex": 11,
+            "pcurves": [
+                {
+                    "curve_2d_index": 10,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 30,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 6
+                }
+            ],
+            "start_vertex": 10,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 11,
+            "degenerated": false,
+            "end_vertex": 11,
+            "pcurves": [
+                {
+                    "curve_2d_index": 11,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 1
+                },
+                {
+                    "curve_2d_index": 34,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 7
+                }
+            ],
+            "start_vertex": 6,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 12,
+            "degenerated": false,
+            "end_vertex": 7,
+            "pcurves": [
+                {
+                    "curve_2d_index": 13,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 2
+                },
+                {
+                    "curve_2d_index": 19,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 3
+                }
+            ],
+            "start_vertex": 4,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 13,
+            "degenerated": false,
+            "end_vertex": 6,
+            "pcurves": [
+                {
+                    "curve_2d_index": 15,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 2
+                },
+                {
+                    "curve_2d_index": 33,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 7
+                }
+            ],
+            "start_vertex": 5,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 14,
+            "degenerated": false,
+            "end_vertex": 8,
+            "pcurves": [
+                {
+                    "curve_2d_index": 17,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 3
+                },
+                {
+                    "curve_2d_index": 23,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 4
+                }
+            ],
+            "start_vertex": 3,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 15,
+            "degenerated": false,
+            "end_vertex": 9,
+            "pcurves": [
+                {
+                    "curve_2d_index": 21,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 4
+                },
+                {
+                    "curve_2d_index": 27,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 5
+                }
+            ],
+            "start_vertex": 2,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 16,
+            "degenerated": false,
+            "end_vertex": 10,
+            "pcurves": [
+                {
+                    "curve_2d_index": 25,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 5
+                },
+                {
+                    "curve_2d_index": 31,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 6
+                }
+            ],
+            "start_vertex": 1,
+            "tolerance": 0.0
+        },
+        {
+            "curve_3d_index": 17,
+            "degenerated": false,
+            "end_vertex": 11,
+            "pcurves": [
+                {
+                    "curve_2d_index": 29,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 6
+                },
+                {
+                    "curve_2d_index": 35,
+                    "curve_2d_index_2": -1,
+                    "surface_index": 7
+                }
+            ],
+            "start_vertex": 0,
+            "tolerance": 0.0
+        }
+    ],
+    "faces": [
+        {
+            "surface_index": 0,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 0,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 1,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 1,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 2,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 2,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 3,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 3,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 4,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 4,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 5,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 5,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 6,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 6,
+                    "orientation": "forward"
+                }
+            ]
+        },
+        {
+            "surface_index": 7,
+            "tolerance": 0.0,
+            "wires": [
+                {
+                    "index": 7,
+                    "orientation": "forward"
+                }
+            ]
+        }
+    ],
+    "guid": "52a31bcb-9893-4ac2-877e-c523119990d4",
+    "name": "polyline_brep",
+    "shells": [
+        {
+            "faces": [
+                {
+                    "index": 0,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 7,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 1,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 2,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 3,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 4,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 5,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 6,
+                    "orientation": "forward"
+                }
+            ]
+        }
+    ],
+    "solids": [
+        {
+            "shells": [
+                {
+                    "index": 0,
+                    "orientation": "forward"
+                }
+            ]
+        }
+    ],
+    "surfacecolor": {
+        "a": 1.0,
+        "b": 0.0,
+        "g": 0.0,
+        "guid": "114ce65b-f58a-4aa4-8ae5-86e0700b45f8",
+        "name": "black",
+        "r": 0.0,
+        "type": "Color"
+    },
+    "surfaces": [
+        {
+            "control_points": [
+                4.04,
+                -0.040000000000000036,
+                0.0,
+                4.04,
+                4.04,
+                0.0,
+                -0.04,
+                -0.040000000000000036,
+                0.0,
+                -0.04,
+                4.04,
+                0.0
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "c2ec2d30-e0bb-47f1-a4d4-00f403eed896",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                -0.04,
+                -0.04,
+                1.0,
+                -0.04,
+                4.04,
+                1.0,
+                4.04,
+                -0.04,
+                1.0,
+                4.04,
+                4.04,
+                1.0
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "40ab5196-6b01-46fa-b1e5-d135b43522a5",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                -0.04,
+                0.0,
+                1.04,
+                4.04,
+                0.0,
+                1.04,
+                -0.04,
+                0.0,
+                -0.04,
+                4.04,
+                0.0,
+                -0.04
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "c1a10b2c-c362-4b39-95e7-c8043f052dc5",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                4.0,
+                -0.02,
+                -0.02,
+                4.0,
+                -0.02,
+                1.02,
+                4.0,
+                2.02,
+                -0.02,
+                4.0,
+                2.02,
+                1.02
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "93b18aa5-520c-459d-97d2-5a972a37230a",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                1.98,
+                2.0,
+                -0.02,
+                4.02,
+                2.0,
+                -0.02,
+                1.98,
+                2.0,
+                1.02,
+                4.02,
+                2.0,
+                1.02
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "be2e5094-420b-402b-bae3-31004b48f5c1",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                2.0,
+                1.98,
+                -0.02,
+                2.0,
+                1.98,
+                1.02,
+                2.0,
+                4.02,
+                -0.02,
+                2.0,
+                4.02,
+                1.02
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "ce0bf1e5-ab56-42d7-95ff-cbfc27b05c8e",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                -0.020000000000000018,
+                4.0,
+                -0.02,
+                2.02,
+                4.0,
+                -0.02,
+                -0.020000000000000018,
+                4.0,
+                1.02,
+                2.02,
+                4.0,
+                1.02
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "bb0d7ada-42a6-461f-90b0-507c9962054a",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        },
+        {
+            "control_points": [
+                0.0,
+                4.04,
+                -0.04,
+                0.0,
+                4.04,
+                1.04,
+                0.0,
+                -0.040000000000000036,
+                -0.04,
+                0.0,
+                -0.040000000000000036,
+                1.04
+            ],
+            "cv_count_u": 2,
+            "cv_count_v": 2,
+            "dimension": 3,
+            "facecolors": [],
+            "guid": "8196a879-8c65-4bad-ae12-0b1031891a89",
+            "is_rational": false,
+            "nurbsknots_u": [
+                0.0,
+                1.0
+            ],
+            "nurbsknots_v": [
+                0.0,
+                1.0
+            ],
+            "linecolors": [],
+            "name": "my_nurbssurface",
+            "order_u": 2,
+            "order_v": 2,
+            "pointcolors": [],
+            "type": "NurbsSurface",
+            "width": 1.0
+        }
+    ],
+    "type": "BRep",
+    "vertices": [
+        {
+            "point": [
+                0,
+                4,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                2,
+                4,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                2,
+                2,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                4,
+                2,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                4,
+                0,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                0,
+                0,
+                0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                0,
+                0,
+                1.0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                4,
+                0,
+                1.0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                4,
+                2,
+                1.0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                2,
+                2,
+                1.0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                2,
+                4,
+                1.0
+            ],
+            "tolerance": 0.0
+        },
+        {
+            "point": [
+                0,
+                4,
+                1.0
+            ],
+            "tolerance": 0.0
+        }
+    ],
+    "width": 1.0,
+    "wires": [
+        {
+            "edges": [
+                {
+                    "index": 0,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 1,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 2,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 3,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 4,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 5,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 6,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 7,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 8,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 9,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 10,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 11,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 4,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 12,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 6,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 13,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 3,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 14,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 7,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 12,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 2,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 15,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 8,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 14,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 1,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 16,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 9,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 15,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 0,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 17,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 10,
+                    "orientation": "reversed"
+                },
+                {
+                    "index": 16,
+                    "orientation": "reversed"
+                }
+            ]
+        },
+        {
+            "edges": [
+                {
+                    "index": 5,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 13,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 11,
+                    "orientation": "forward"
+                },
+                {
+                    "index": 17,
+                    "orientation": "reversed"
+                }
+            ]
+        }
+    ]
+}
