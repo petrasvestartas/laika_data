@@ -1,7 +1,8 @@
 # Join ours_load.txt and occt_load.txt into one row per file (markdown) + a TSV.
 #   load_table.py ours_load.txt occt_load.txt bench_root out.md out.tsv
-import sys, re, collections, os
-ours_f, occt_f, root, out_md, out_tsv, rep_f = sys.argv[1:7]
+import sys, re, collections, os, math
+ours_f, occt_f, root, out_md, out_tsv = sys.argv[1:6]
+rep_f = sys.argv[6] if len(sys.argv) > 6 else ours_f
 
 
 def parse_ours(fn):
@@ -42,7 +43,13 @@ for line in open(occt_f, errors='replace'):
 
 
 def big(lst):
-    return max(lst, key=lambda b: abs(float(b['vol'].replace('(mesh)', ''))) if b['vol'] not in ('-', 'nan') else -1) if lst else None
+    def key(b):
+        try:
+            v = abs(float(b['vol'].replace('(mesh)', '')))
+            return v if math.isfinite(v) else -1.0
+        except Exception:
+            return -1.0
+    return max(lst, key=key) if lst else None
 
 
 rows = []

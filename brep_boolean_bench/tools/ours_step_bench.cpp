@@ -1,5 +1,6 @@
 // laika_cpp side of the STEP boolean bench (brep_boolean_bench/RESULTS.md).
 //   ours_step_bench load <file.step>
+//   ours_step_bench load_batch               (reads one <file.step> per line on stdin, flushes END <file> after each)
 //     LOAD <file> <status> read_s <s> breps <n> [error]
 //     BREP <file> <i> faces edges vertices shells solids valid solid kinds=plane,sphere,cylinder,cone,torus,free vol_s volume
 //   ours_step_bench bool <specA> <specB> <op> [dump.json]
@@ -8,9 +9,10 @@
 // A spec is `step=<path>` (the shell of largest volume), `box=sx,sy,sz` (centred), `cyl=r,h` (+Z from z=0) or
 // `sph=r`, `cone=r,h` (+Z, apex up), followed by `|`-separated moves applied in order: `t=x,y,z` or `r=ax,ay,az,deg,cx,cy,cz`
 // (rotation about the axis through c). op: intersection union a-b b-a xor.
+#include "bop.h"
 #include "brep.h"
+#include "brep_check.h"
 #include "file_step.h"
-#include "nurbs_implicit.h"
 #include "xform.h"
 #include <algorithm>
 #include <array>
@@ -174,14 +176,22 @@ static BRep build(const std::string& spec) {
     return b;
 }
 
+static int surface_kind_slot(const Surface& s) {
+    switch (s.kind()) {
+        case Surface::Kind::Plane: return 0;
+        case Surface::Kind::Sphere: return 1;
+        case Surface::Kind::Cylinder: return 2;
+        case Surface::Kind::Cone: return 3;
+        case Surface::Kind::Torus: return 4;
+        default: return 5;
+    }
+}
+
 static std::string kinds(const BRep& b) {
     std::array<int, 6> n{};
     for (const BRepFace& f : b.m_faces) {
-        if (f.surface_index < 0) continue;
-        const NurbsSurface& s = b.m_surfaces[f.surface_index];
-        int k = 0;
-        try { k = nurbs_implicit::recognize(s, 1e-6).kind; } catch (...) { k = 0; }
-        ++n[k == 0 ? 5 : k - 1];
+        if (f.surface_index < 0 || f.surface_index >= (int)b.m_surfaces.size()) continue;
+        ++n[surface_kind_slot(b.m_surfaces[f.surface_index])];
     }
     std::ostringstream o;
     o << n[0] << "," << n[1] << "," << n[2] << "," << n[3] << "," << n[4] << "," << n[5];
@@ -189,18 +199,19 @@ static std::string kinds(const BRep& b) {
 }
 
 
-// Reasons behind is_valid()/is_solid() being false, counted (same checks as brep.cpp, read-only).
+// Reasons behind is_valid()/is_solid() being false, counted (same checks as brep.cpp / brep_check.cpp, read-only).
 static std::string diagnose(const BRep& b) {
     int bad_srf = 0, bad_c3 = 0, bad_c2 = 0, open_wires = 0, bad_edge = 0, odd_use = 0, unbalanced = 0, faces_nowire = 0;
-    for (const NurbsSurface& s : b.m_surfaces) if (!s.is_valid()) ++bad_srf;
-    for (const NurbsCurve& c : b.m_curves_3d) if (!c.is_valid()) ++bad_c3;
-    for (const NurbsCurve& c : b.m_curves_2d) if (!c.is_valid()) ++bad_c2;
+    for (const Surface& s : b.m_surfaces) if (!s.is_valid()) ++bad_srf;
+    for (const Curve& c : b.m_curves_3d) if (!c.is_valid()) ++bad_c3;
+    for (const Curve2d& c : b.m_curves_2d) if (!c.is_valid()) ++bad_c2;
     for (const BRepEdge& e : b.m_edges) if (!e.degenerated && e.curve_3d_index < 0) ++bad_edge;
     for (const BRepWire& w : b.m_wires) {
         int start = -1, previous = -1;
         bool gap = false;
         for (const BRepRef& r : w.edges) {
             if (r.orientation == BRepOrientation::Internal || r.orientation == BRepOrientation::External) continue;
+            if (r.index < 0 || r.index >= (int)b.m_edges.size()) { gap = true; continue; }
             const BRepEdge& edge = b.m_edges[r.index];
             const int first = r.orientation == BRepOrientation::Reversed ? edge.end_vertex : edge.start_vertex;
             const int last = r.orientation == BRepOrientation::Reversed ? edge.start_vertex : edge.end_vertex;
@@ -213,10 +224,12 @@ static std::string diagnose(const BRep& b) {
             if (std::getenv("DIAG_DETAIL")) {
                 int face = -1;
                 for (size_t fi = 0; fi < b.m_faces.size(); ++fi)
-                    for (const BRepRef& wr : b.m_faces[fi].wires) if (&b.m_wires[wr.index] == &w) face = (int)fi;
-                int kind = face >= 0 ? nurbs_implicit::recognize(b.m_surfaces[b.m_faces[face].surface_index], 1e-6).kind : -1;
+                    for (const BRepRef& wr : b.m_faces[fi].wires) if (wr.index >= 0 && wr.index < (int)b.m_wires.size() && &b.m_wires[wr.index] == &w) face = (int)fi;
+                const int si = face >= 0 ? b.m_faces[face].surface_index : -1;
+                const int kind = (si >= 0 && si < (int)b.m_surfaces.size()) ? surface_kind_slot(b.m_surfaces[si]) : -1;
                 std::cerr << "open wire face " << face << " kind " << kind << ":";
                 for (const BRepRef& r : w.edges) {
+                    if (r.index < 0 || r.index >= (int)b.m_edges.size()) continue;
                     const BRepEdge& e = b.m_edges[r.index];
                     std::cerr << " e" << r.index << (r.orientation == BRepOrientation::Reversed ? "R" : "F") << "(" << e.start_vertex << "->" << e.end_vertex << (e.degenerated ? " deg" : "") << ")";
                 }
@@ -227,28 +240,31 @@ static std::string diagnose(const BRep& b) {
     for (const BRepFace& f : b.m_faces) if (f.wires.empty()) ++faces_nowire;
     for (size_t si = 0; si < b.m_shells.size(); ++si) {
         std::vector<int> uses(b.m_edges.size(), 0), balance(b.m_edges.size(), 0);
-        for (const BRepRef& fr : b.m_shells[si].faces)
+        for (const BRepRef& fr : b.m_shells[si].faces) {
+            if (fr.index < 0 || fr.index >= (int)b.m_faces.size()) continue;
             for (const BRepRef& wr : b.m_faces[fr.index].wires)
                 for (const BRepRef& er : b.wire_edges(wr)) {
-                    if (b.m_edges[er.index].degenerated) continue;
+                    if (er.index < 0 || er.index >= (int)b.m_edges.size() || b.m_edges[er.index].degenerated) continue;
                     const BRepOrientation o = brep_compose(fr.orientation, er.orientation);
                     if (o == BRepOrientation::Internal || o == BRepOrientation::External) continue;
                     ++uses[er.index];
                     balance[er.index] += o == BRepOrientation::Forward ? 1 : -1;
                 }
+        }
         for (size_t i = 0; i < uses.size(); ++i) {
             if (!b.m_edges[i].degenerated && uses[i] != 0 && uses[i] != 2) ++odd_use;
             if (balance[i] != 0) ++unbalanced;
         }
         if (std::getenv("DIAG_DETAIL")) {
-            std::map<std::string, int> kinds_of;  // face kind pairs at unbalanced edges
             for (size_t fi = 0; fi < b.m_shells[si].faces.size(); ++fi) {
                 const int face = b.m_shells[si].faces[fi].index;
+                if (face < 0 || face >= (int)b.m_faces.size()) continue;
                 int bad = 0;
                 for (const BRepRef& wr : b.m_faces[face].wires)
-                    for (const BRepRef& er : b.wire_edges(wr)) if (balance[er.index] != 0) ++bad;
+                    for (const BRepRef& er : b.wire_edges(wr)) if (er.index >= 0 && er.index < (int)balance.size() && balance[er.index] != 0) ++bad;
                 if (bad) {
-                    const int kind = nurbs_implicit::recognize(b.m_surfaces[b.m_faces[face].surface_index], 1e-6).kind;
+                    const int srf_i = b.m_faces[face].surface_index;
+                    const int kind = (srf_i >= 0 && srf_i < (int)b.m_surfaces.size()) ? surface_kind_slot(b.m_surfaces[srf_i]) : -1;
                     std::cerr << "face " << face << " kind " << kind << " unbalanced edges " << bad << "\n";
                 }
             }
@@ -256,7 +272,16 @@ static std::string diagnose(const BRep& b) {
     }
     std::ostringstream o;
     o << "invalid_surfaces=" << bad_srf << " invalid_curves3d=" << bad_c3 << " invalid_curves2d=" << bad_c2 << " edges_without_curve=" << bad_edge
-      << " open_wires=" << open_wires << " faces_without_wire=" << faces_nowire << " edges_not_used_twice=" << odd_use << " edges_same_direction_twice=" << unbalanced;
+      << " open_wires=" << open_wires << " faces_without_wire=" << faces_nowire << " edges_not_used_twice=" << odd_use << " edges_same_direction_twice=" << unbalanced
+      << " no_faces=" << (b.m_faces.empty() ? 1 : 0) << " no_solids=" << (b.m_solids.empty() ? 1 : 0);
+    try {
+        const brep_check::Report rep = brep_check::check(b);
+        std::map<std::string, int> counts;
+        for (const brep_check::Issue& iss : rep.issues) ++counts[brep_check::name(iss.status)];
+        for (const auto& [k, v] : counts) o << " check_" << k << "=" << v;
+    } catch (...) {
+        o << " check_Exception=1";
+    }
     return o.str();
 }
 
@@ -276,9 +301,10 @@ static std::string dump(const BRep& r) {
     }
     o << "],\"idx\":[" << idx.str() << "],\"edges\":[";
     first = true;
-    for (const BRepEdge& e : r.m_edges) {
+    for (size_t ei = 0; ei < r.m_edges.size(); ++ei) {
+        const BRepEdge& e = r.m_edges[ei];
         if (e.degenerated || e.curve_3d_index < 0) continue;
-        const NurbsCurve& c = r.m_curves_3d[e.curve_3d_index];
+        const Curve c = r.edge_curve((int)ei);
         const auto [t0, t1] = c.domain();
         o << (first ? "" : ",") << "[";
         first = false;
@@ -299,7 +325,7 @@ static std::string volume_text(const BRep& r) {
     try {
         const double v = r.volume_exact();
         o << since(t0) << " " << v;
-    } catch (const std::exception&) {
+    } catch (...) {
         double v = 0.0;
         try { v = r.volume(); } catch (...) { v = std::nan(""); }
         o << since(t0) << " " << v << "(mesh)";
@@ -307,39 +333,83 @@ static std::string volume_text(const BRep& r) {
     return o.str();
 }
 
+static std::string one_line(std::string s) {
+    for (char& c : s) if (c == '\n' || c == '\r') c = ' ';
+    return s;
+}
+
+static void load_one(const std::string& path) {
+    const auto t0 = std::chrono::steady_clock::now();
+    std::vector<BRep> breps;
+    try {
+        breps = file_step::read_file_step_breps(path);
+    } catch (const std::exception& e) {
+        std::cout << "LOAD " << path << " FAIL read_s " << since(t0) << " breps 0 " << one_line(e.what()) << "\n" << std::flush;
+        return;
+    } catch (...) {
+        std::cout << "LOAD " << path << " FAIL read_s " << since(t0) << " breps 0 unknown exception\n" << std::flush;
+        return;
+    }
+    std::cout << "LOAD " << path << " ok read_s " << since(t0) << " breps " << breps.size() << "\n" << std::flush;
+    for (size_t i = 0; i < breps.size(); ++i) {
+        if (std::getenv("REPAIR")) std::cout << "REPAIR " << path << " " << i << " " << repair(breps[i]) << "\n";
+        const BRep& b = breps[i];
+        bool valid = false, solid = false;
+        try { valid = b.is_valid(); } catch (...) {}
+        try { solid = b.is_solid(); } catch (...) {}
+        std::cout << "BREP " << path << " " << i << " " << b.face_count() << " " << b.edge_count() << " " << b.vertex_count() << " "
+                  << b.shell_count() << " " << b.solid_count() << " " << valid << " " << solid << " kinds=" << kinds(b) << " " << std::flush;
+        std::cout << volume_text(b) << "\n" << std::flush;
+        {
+            std::map<std::string, int> h;  // pcurve (2D trim) kind / degree histogram
+            static const char* curve_kinds[] = {"nurbs", "line", "circle", "ellipse", "parabola", "hyperbola"};
+            for (const Curve2d& c : b.m_curves_2d) {
+                if (c.kind() == Curve::Kind::Nurbs) {
+                    const NurbsCurve& nc = c.nurbs();
+                    ++h["deg" + std::to_string(nc.degree()) + (nc.cv_count() > 2 * (nc.degree() + 1) ? "+many" : "")];
+                } else {
+                    const int k = (int)c.kind();
+                    ++h[(k >= 0 && k < 6) ? curve_kinds[k] : "other"];
+                }
+            }
+            std::cout << "PCURVES " << path << " " << i;
+            for (const auto& [k, v] : h) std::cout << " " << k << "=" << v;
+            std::cout << "\n";
+        }
+        if (!valid || !solid) std::cout << "DIAG " << path << " " << i << " " << diagnose(b) << "\n" << std::flush;
+    }
+}
+
+static BRep run_boolean(const BRep& a, const BRep& b, const std::string& op, double tol) {
+    if (std::getenv("BOP")) {
+        using bop::Operation;
+        if (op == "intersection") return bop::apply(a, b, Operation::Intersection, tol);
+        if (op == "union") return bop::apply(a, b, Operation::Union, tol);
+        if (op == "a-b") return bop::apply(a, b, Operation::Difference, tol);
+        if (op == "b-a") return bop::apply(b, a, Operation::Difference, tol);
+        return bop::apply(a, b, Operation::Xor, tol);
+    }
+    return op == "intersection" ? a.boolean_intersection(b, tol) : op == "union" ? a.boolean_union(b, tol) : op == "a-b" ? a.boolean_difference(b, tol)
+        : op == "b-a" ? b.boolean_difference(a, tol) : a.boolean_xor(b, tol);
+}
+
 int main(int argc, char** argv) {
     std::cout.precision(6);
-    if (argc < 3) { std::cerr << "usage: see header\n"; return 2; }
+    if (argc < 2) { std::cerr << "usage: see header\n"; return 2; }
     const std::string mode = argv[1];
+    if (mode == "load_batch") {
+        std::string path;
+        while (std::getline(std::cin, path)) {
+            if (!path.empty() && path.back() == '\r') path.pop_back();
+            if (path.empty()) continue;
+            load_one(path);
+            std::cout << "END " << path << "\n" << std::flush;
+        }
+        return 0;
+    }
+    if (argc < 3) { std::cerr << "usage: see header\n"; return 2; }
     if (mode == "load") {
-        const std::string path = argv[2];
-        const auto t0 = std::chrono::steady_clock::now();
-        std::vector<BRep> breps;
-        try {
-            breps = file_step::read_file_step_breps(path);
-        } catch (const std::exception& e) {
-            std::cout << "LOAD " << path << " FAIL read_s " << since(t0) << " breps 0 " << e.what() << "\n";
-            return 0;
-        }
-        std::cout << "LOAD " << path << " ok read_s " << since(t0) << " breps " << breps.size() << "\n" << std::flush;
-        for (size_t i = 0; i < breps.size(); ++i) {
-            if (std::getenv("REPAIR")) std::cout << "REPAIR " << path << " " << i << " " << repair(breps[i]) << "\n";
-            const BRep& b = breps[i];
-            bool valid = false, solid = false;
-            try { valid = b.is_valid(); } catch (...) {}
-            try { solid = b.is_solid(); } catch (...) {}
-            std::cout << "BREP " << path << " " << i << " " << b.face_count() << " " << b.edge_count() << " " << b.vertex_count() << " "
-                      << b.shell_count() << " " << b.solid_count() << " " << valid << " " << solid << " kinds=" << kinds(b) << " " << std::flush;
-            std::cout << volume_text(b) << "\n" << std::flush;
-            {
-                std::map<std::string, int> h;  // pcurve (2D trim) degree/cv-count histogram
-                for (const NurbsCurve& c : b.m_curves_2d) ++h["deg" + std::to_string(c.degree()) + (c.cv_count() > 2 * (c.degree() + 1) ? "+many" : "")];
-                std::cout << "PCURVES " << path << " " << i;
-                for (const auto& [k, v] : h) std::cout << " " << k << "=" << v;
-                std::cout << "\n";
-            }
-            if (!valid || !solid) std::cout << "DIAG " << path << " " << i << " " << diagnose(b) << "\n" << std::flush;
-        }
+        load_one(argv[2]);
         return 0;
     }
     if (mode == "probe") {
@@ -360,7 +430,7 @@ int main(int argc, char** argv) {
             const BRep other = body.transformed(turn);
             const auto t0 = std::chrono::steady_clock::now();
             try {
-                body = body.boolean_intersection(other);
+                body = run_boolean(body, other, "intersection", 1e-7);
             } catch (const std::exception& e) {
                 std::string msg = e.what();
                 for (char& c : msg) if (c == '\n') c = ' ';
@@ -394,8 +464,7 @@ int main(int argc, char** argv) {
         const auto t0 = std::chrono::steady_clock::now();
         try {
             const double tol = std::getenv("TOL") ? std::stod(std::getenv("TOL")) : 1e-7;  // kernel default 1e-7
-            r = op == "intersection" ? a.boolean_intersection(b, tol) : op == "union" ? a.boolean_union(b, tol) : op == "a-b" ? a.boolean_difference(b, tol)
-                : op == "b-a" ? b.boolean_difference(a, tol) : a.boolean_xor(b, tol);
+            r = run_boolean(a, b, op, tol);
         } catch (const std::exception& e) {
             std::string msg = e.what();
             for (char& c : msg) if (c == '\n') c = ' ';

@@ -1,14 +1,24 @@
 # MANIFEST.md of brep_boolean_bench: per file source, license, size, faces, surface kinds (from the OCCT load).
-#   gen_manifest.py <bench_root> <occt_load.txt> > MANIFEST.md
-import sys, os, re, collections
-root, occt_load = sys.argv[1:3]
+#   gen_manifest.py <bench_root> [occt_load.txt] > MANIFEST.md
+import collections, json, os, re, sys
+
+root = sys.argv[1]
+occt_load = sys.argv[2] if len(sys.argv) > 2 else None
 occt = {}
-for line in open(occt_load):
-    w = line.split()
-    if w and w[0] == 'LOAD':
-        occt[w[1]] = {'solids': int(w[6]) if w[2] == 'ok' else 0, 'list': []}
-    elif w and w[0] == 'SOLID':
-        occt[w[1]]['list'].append((int(w[3]), w[7][6:]))
+if occt_load and os.path.exists(occt_load):
+    for line in open(occt_load):
+        w = line.split()
+        if w and w[0] == 'LOAD':
+            occt[w[1]] = {'solids': int(w[6]) if w[2] == 'ok' else 0, 'list': []}
+        elif w and w[0] == 'SOLID':
+            occt[w[1]]['list'].append((int(w[3]), w[7][6:]))
+
+meta_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'corpus_sources.json')
+if not os.path.exists(meta_path):
+    meta_path = os.path.join(root, 'tools', 'corpus_sources.json')
+corpus_meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+bg_shard1 = set(corpus_meta.get('brepground_shard1', []))
+ztc_meta = corpus_meta.get('zero_to_cad', {})
 
 NIST = 'https://raw.githubusercontent.com/usnistgov/engineering-design-models/dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a/'
 nist_paths = {
@@ -36,36 +46,22 @@ nist_paths = {
     'anc101_a.stp': 'models/Parasolid/NIST/Bill_Regli/anc101_a/anc101_a.hh.sat.stp',
     'gear_40.stp': 'models/PTC/Legos/stepmodels/gear_40.stp',
 }
-zipnames = {
-    'zip_chainlinkouter00.stp': 'Chain Link Outer_chainlinkouter00.stp',
-    'zip_defaultamacchina000.stp': 'Compressore ATLAS COPCO FLX07_defaultamacchina000.stp',
-    'zip_dripmanifold0.stp': 'DRIP MANIFOLD_dripmanifold0.stp',
-    'zip_dfautbrutdusinage0001.stp': 'ECH skid maintien de pression Limoges_dfautbrutdusinage0001.stp',
-    'zip_cylinder400bore000.stp': 'cylinder 4.00 bore_cylinder400bore000.stp',
-    'zip_cylinder600bore000.stp': 'cylinder 6.00 bore_cylinder600bore000.stp',
-    'zip_doorlatchvonduprin0001.stp': 'door latch Von Duprin 230L 06 SP28 LHR_doorlatchvonduprin0001.stp',
-    'zip_ea0000006992revit.stp': 'ea0000006992revit.stp',
-    'zip_ea0000006997revit.stp': 'ea0000006997revit.stp',
-    'zip_ea0000007008revit.stp': 'ea0000007008revit.stp',
-}
 
 
 def source(rel):
     d, f = rel.split('/', 1)
     if d == 'nist_edm':
-        return NIST + nist_paths[f], 'Public domain in the US (NIST terms, LICENSE.md of the repository; keep its notice)'
-    if d == 'hf_brepmfr':
-        base = 'https://huggingface.co/datasets/Silly98/BrepMFR/resolve/a32f70fd92513bf4b6514d54ed68a851c2c25b3c/'
-        if f.startswith('zip_'):
-            return base + 'stp.zip (member stp/%s)' % zipnames[f], 'apache-2.0 (dataset card); provenance of the parts not stated, see note'
-        return base + f, 'apache-2.0 (dataset card); provenance of the parts not stated, see note'
+        return NIST + nist_paths.get(f, f), 'Public domain in the US (NIST terms, LICENSE.md of the repository; keep its notice)'
     if d == 'hf_brepground':
-        return ('https://huggingface.co/datasets/jhlee11/BRepGround/resolve/3b963b0bac7fbdd54785a09f7f32405652c8e76a/'
-                'assets/test-00001-of-00002.zip (member steps/%s)' % f), 'CC BY 4.0, (c) 2026 Jiahao Li, Qingwang Zhang, Qiuyu Chen, Guozhan Qiu, Yunzhong Lou, Xiangdong Zhou'
+        shard = 'test-00001-of-00002.zip' if f in bg_shard1 else 'test-00000-of-00002.zip'
+        return (f'https://huggingface.co/datasets/jhlee11/BRepGround/resolve/3b963b0bac7fbdd54785a09f7f32405652c8e76a/'
+                f'assets/{shard} (member steps/{f})'), 'CC BY 4.0, (c) 2026 Jiahao Li, Qingwang Zhang, Qiuyu Chen, Guozhan Qiu, Yunzhong Lou, Xiangdong Zhou'
     if d == 'hf_zero_to_cad':
         u = f.split('.')[0]
-        return ('https://datasets-server.huggingface.co/rows?dataset=ADSKAILab/Zero-To-CAD-1m&config=default&split=test&offset=0&length=100 '
-                '(row uuid %s, column %s)' % (u, 'cadquery_file' if f.endswith('.py') else 'step_file')), 'apache-2.0 (dataset card)'
+        col = 'cadquery_file' if f.endswith('.py') else 'step_file'
+        shard = ztc_meta[u][0] if u in ztc_meta else 'data/test/*.parquet'
+        return (f'https://huggingface.co/datasets/ADSKAILab/Zero-To-CAD-1m/resolve/09dbd1805a5e73a2757f380b93042b8089cd4f3f/'
+                f'data/test/{shard} (row uuid {u}, column {col})'), 'apache-2.0 (dataset card)'
     if d == 'occt_data':
         base = 'https://raw.githubusercontent.com/Open-Cascade-SAS/OCCT/4dbfdcc448c0b3e565488afcd626c84483172db9/'
         if f.endswith('_from_brep.step'):
@@ -87,13 +83,17 @@ rows = collections.defaultdict(list)
 for dp, dn, fn in os.walk(root):
     for f in fn:
         p = os.path.join(dp, f)
-        rel = os.path.relpath(p, root)
-        if '/' not in rel or rel.startswith(('tools/', 'images/', 'results/')):
+        rel = os.path.relpath(p, root).replace(os.sep, '/')
+        # Exclude tools/images/results and local-only hf_brepmfr/ (never committed or redistributed).
+        if '/' not in rel or rel.startswith(('tools/', 'images/', 'results/', 'hf_brepmfr/')):
             continue
-        if not re.search(r'\.(stp|step|py)$', f, re.I):
+        if rel.startswith('hf_zero_to_cad/'):
+            if not re.search(r'\.(stp|step|py)$', f, re.I):
+                continue
+        elif not re.search(r'\.(stp|step)$', f, re.I):
             continue
         url, lic = source(rel)
-        o = occt.get(p)
+        o = occt.get(p) or occt.get(rel) or occt.get(os.path.normpath(p))
         faces = kinds = solids = '-'
         if o and o['list']:
             solids = o['solids']
@@ -109,34 +109,45 @@ for dp, dn, fn in os.walk(root):
 
 print('''# brep_boolean_bench: STEP parts for BRep boolean benchmarks
 
-Real and non-primitive solids (fillets, rounds, chamfers, free-form NURBS, threads, pockets, thin walls) collected on
-2026-11-14 for comparing laika_cpp booleans with OCCT. `fetch.sh` re-downloads everything from the pinned revisions;
-`tools/` holds the drivers, `RESULTS.md` the results. Faces, solids and surface kinds below are from OCCT 8.0.1's STEP
-reader over all solids of the file (free-form = B-spline, Bezier, surface of revolution or extrusion, offset).
+Real and non-primitive solids (fillets, rounds, chamfers, free-form NURBS, threads, pockets, thin walls) collected
+from pinned upstream revisions for comparing laika_cpp booleans with OCCT. `fetch.sh` re-downloads everything from
+the pinned commit SHAs; `tools/` holds the drivers and source metadata (`tools/corpus_sources.json`), `RESULTS.md`
+the benchmark results. Faces, solids and surface kinds below are from OCCT 8.0.1's STEP reader where recorded in
+`results/occt_load.txt` (free-form = B-spline, Bezier, surface of revolution or extrusion, offset).
 
-Files are kept only where the source states a license that allows redistribution. Notes per source:
+Files are committed only where the source states a license that allows redistribution. Notes per source:
 
-- **nist_edm**: NIST Engineering Design Model Repository (github.com/usnistgov/engineering-design-models), 1990s
-  industry parts. Public domain in the US; keep the NIST notice of its LICENSE.md with the files. 23 of 2411 STEP files
-  taken, chosen over vendors and surface kinds; `swivel1-Part.step` is AP203 with FACE_SURFACE faces (kept on purpose).
-  The repository itself is 7 GB; files were fetched sparsely, no LFS stubs among them.
-- **hf_brepmfr**: Hugging Face Silly98/BrepMFR, dataset card license apache-2.0. The files look like third-party vendor
-  parts (Atlas Copco, Von Duprin, Revit exports); the uploader states apache-2.0 but not their origin. Review before
-  committing; the license is the uploader's claim.
-- **hf_brepground**: Hugging Face jhlee11/BRepGround, CC BY 4.0. Attribution: "BRepGround, Jiahao Li, Qingwang Zhang,
-  Qiuyu Chen, Guozhan Qiu, Yunzhong Lou and Xiangdong Zhou, ICML 2026, arXiv:2603.11831,
-  https://huggingface.co/datasets/jhlee11/BRepGround". Ten of the 857 solids of shard test-00001, spread over 10 to 120
-  faces, preferring B-spline and torus faces, one per parent model. The zip itself is not kept.
-- **hf_zero_to_cad**: Hugging Face ADSKAILab/Zero-To-CAD-1m, apache-2.0. Ten test rows over 14 to 124 faces; the STEP
-  is the dataset's own `step_file` column (no CadQuery run needed); the CadQuery source of each row is kept beside it.
-- **occt_data**: Open CASCADE repository sample data (LGPL-2.1 with the OCCT exception). `screw.step`, `linkrods.step`
-  as is; seven `.brep` samples converted to STEP with OCCT (largest solid of the file).
-- **github_misc**: build123d `nema-17-bracket.step` (Apache-2.0), FreeCAD `as1-ac-214.stp` (LGPL-2.1+, an assembly of
-  plates, brackets, bolts and nuts).
-- **occt_booltest**: the STEP input of github.com/kaige/occt-booltest (the OCCT tutorial bottle with its thread), whose
-  corpus data is CC-BY-4.0 per its README.
-- **mcneel_rebuilt**: own geometry rebuilding two McNeel forum failures (helical thread cutter, t/216730; closed solid of
-  mesh triangles, t/123416). The forum attachments themselves (.3dm, and one .step) are not redistributable (forum
+- **nist_edm**: NIST Engineering Design Model Repository (`github.com/usnistgov/engineering-design-models` @
+  `dc4ed1c352bfa7fa0976c6abc6074a7a40aa1d5a`), 1990s industry parts. Public domain in the US; `nist_edm/LICENSE.md`
+  carries the repository's NIST public-domain notice. All 2,411 STEP files of the repository are included: the initial
+  23 parts stay at `nist_edm/<name>` for backward compatibility and the remaining 2,388 parts live under their
+  repository-relative paths (`nist_edm/models/...`, `nist_edm/tools/...`, `nist_edm/tmp/...`). Fetched sparsely via git
+  packfile; zero Git LFS pointer stubs.
+- **hf_brepmfr** *(local testing only, excluded from git and from the table below)*: Hugging Face `Silly98/BrepMFR` @
+  `a32f70fd92513bf4b6514d54ed68a851c2c25b3c` (dataset card states `apache-2.0`). The files appear to be third-party
+  vendor parts (Atlas Copco, Von Duprin, Revit exports) without stated provenance, so `hf_brepmfr/` (6 standalone STEP
+  files plus all 10 members of `stp.zip`) is fetched locally by `fetch.sh`, ignored via `.gitignore`, and not
+  redistributed.
+- **hf_brepground**: Hugging Face `jhlee11/BRepGround` @ `3b963b0bac7fbdd54785a09f7f32405652c8e76a`, CC BY 4.0.
+  Attribution: "BRepGround, Jiahao Li, Qingwang Zhang, Qiuyu Chen, Guozhan Qiu, Yunzhong Lou and Xiangdong Zhou,
+  ICML 2026, arXiv:2603.11831, https://huggingface.co/datasets/jhlee11/BRepGround". All 2,694 unique parent models
+  across both test shards (`assets/test-00000-of-00002.zip` and `assets/test-00001-of-00002.zip`, 2,857 STEP solids in
+  total), keeping one deterministic representative solid per 8-digit parent ID (preserving the 10 initial solids and
+  preferring B-spline/torus surfaces and higher STEP face counts when a parent has multiple variants).
+- **hf_zero_to_cad**: Hugging Face `ADSKAILab/Zero-To-CAD-1m` @ `09dbd1805a5e73a2757f380b93042b8089cd4f3f`,
+  `apache-2.0`. 1,000 rows of the `test` split (the 10 initial test rows plus 990 rows evenly stride-sampled across
+  `(face_count, uuid)` over all 10,000 test rows of the 24 `data/test/*.parquet` shards, spanning 7 to 1,914 STEP
+  faces); each row's `step_file` (`.step`) and `cadquery_file` (`.cadquery.py`) are stored side by side.
+- **occt_data**: Open CASCADE repository sample data (`4dbfdcc448c0b3e565488afcd626c84483172db9`, LGPL-2.1 with the
+  OCCT exception). `screw.step`, `linkrods.step` as is; seven `.brep` samples converted to STEP with OCCT (largest
+  solid of the file).
+- **github_misc**: build123d `nema-17-bracket.step` (`42ea4f7dcfc3d4aa6ee81b88e558197576ff6273`, Apache-2.0), FreeCAD
+  `as1-ac-214.stp` (`8280c2e41ab06f138fc35da83ab1b1fb9723714e`, LGPL-2.1+, an assembly of plates, brackets, bolts and
+  nuts).
+- **occt_booltest**: the STEP input of `github.com/kaige/occt-booltest` (`bb9b85a52dcf0e6ff421390371b27b741bb9b5fe`,
+  the OCCT tutorial bottle with its thread), whose corpus data is CC-BY-4.0 per its README.
+- **mcneel_rebuilt**: own geometry rebuilding two McNeel forum failures (helical thread cutter, t/216730; closed solid
+  of mesh triangles, t/123416). The forum attachments themselves (.3dm, and one .step) are not redistributable (forum
   terms) and were not downloaded.
 ''')
 total = 0

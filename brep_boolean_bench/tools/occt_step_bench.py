@@ -1,7 +1,9 @@
 # OCCT side of the STEP boolean bench (brep_boolean_bench/RESULTS.md), through the cadquery-ocp wheel (OCCT 8.0.1).
 #   occt_step_bench.py load <file.step>
+#   occt_step_bench.py load_batch            (reads one <file.step> per line on stdin, flushes END <file> after each)
 #     LOAD <file> <status> read_s <s> solids <n> shells <n> [error]
 #     SOLID <file> <i> faces edges vertices valid kinds=plane,sphere,cylinder,cone,torus,free(bspline/bezier/revolution/extrusion/offset/other) vol_s volume
+#     BBOX <file> lo_x,lo_y,lo_z,hi_x,hi_y,hi_z
 #   occt_step_bench.py bool <specA> <specB> [dumpprefix]
 #     BOOL <op> <status> bool_s faces edges vertices valid solids vol_s volume [message]   for the five operations
 # Specs as in ours_step_bench.cpp: step=<path> picks the solid of largest volume.
@@ -57,15 +59,16 @@ def file_unit_mm(path):
     if m:
         return 25.4 if m.group(1) in ('INCH', 'IN') else 304.8
     # A conversion-based length unit of another name (fork.stp: 'SAT', 25.4 mm) is resolved through its measure.
-    flat = re.sub(r'\s+', '', t)
-    ents = dict(re.findall(r'#(\d+)=([^;]*);', flat))
-    for body in ents.values():
-        m = re.search(r"CONVERSION_BASED_UNIT\('[^']*',#(\d+)\)", body)
-        if m and 'LENGTH_UNIT' in body:
-            v = re.search(r'LENGTH_MEASURE\(([-+.0-9E]+)\),#(\d+)', ents.get(m.group(1), ''))
-            if v:
-                p = re.search(r'SI_UNIT\(([.A-Z$]+),\.METRE\.', ents.get(v.group(2), ''))
-                return float(v.group(1)) * {'.MILLI.': 1.0, '.CENTI.': 10.0, '.DECI.': 100.0, '$': 1000.0, '.KILO.': 1e6, '.MICRO.': 1e-3}.get(p.group(1) if p else '.MILLI.', 1.0)
+    if re.search(r'LENGTH_UNIT[^;]*CONVERSION_BASED_UNIT|CONVERSION_BASED_UNIT[^;]*LENGTH_UNIT', t):
+        flat = re.sub(r'\s+', '', t)
+        ents = dict(re.findall(r'#(\d+)=([^;]*);', flat))
+        for body in ents.values():
+            m = re.search(r"CONVERSION_BASED_UNIT\('[^']*',#(\d+)\)", body)
+            if m and 'LENGTH_UNIT' in body:
+                v = re.search(r'LENGTH_MEASURE\(([-+.0-9E]+)\),#(\d+)', ents.get(m.group(1), ''))
+                if v:
+                    p = re.search(r'SI_UNIT\(([.A-Z$]+),\.METRE\.', ents.get(v.group(2), ''))
+                    return float(v.group(1)) * {'.MILLI.': 1.0, '.CENTI.': 10.0, '.DECI.': 100.0, '$': 1000.0, '.KILO.': 1e6, '.MICRO.': 1e-3}.get(p.group(1) if p else '.MILLI.', 1.0)
     m = re.search(r"LENGTH_UNIT\s*\(\s*\)\s*NAMED_UNIT\s*\(\s*\*\s*\)\s*SI_UNIT\s*\(\s*([.A-Z$]+)\s*,\s*\.METRE\.", t)
     if not m:
         m = re.search(r"SI_UNIT\s*\(\s*([.A-Z$]+)\s*,\s*\.METRE\.", t)
@@ -191,24 +194,50 @@ def diag(s):
     return math.dist((x0, y0, z0), (x1, y1, z1))
 
 
+def load_one(path):
+    t0 = time.perf_counter()
+    try:
+        s = read(path)
+    except Exception as e:
+        msg = str(e).replace('\n', ' ').replace('\r', ' ')
+        print('LOAD', path, 'FAIL read_s %.6g' % (time.perf_counter() - t0), 'solids 0 shells 0', msg, flush=True)
+        return
+    sec = time.perf_counter() - t0
+    sol = items(s, TopAbs_SOLID)
+    print('LOAD', path, 'ok read_s %.6g' % sec, 'solids', len(sol), 'shells', count(s, TopAbs_SHELL), flush=True)
+    best_v = -1.0
+    best_x = None
+    for i, x in enumerate(sol):
+        t1 = time.perf_counter()
+        v = volume(x)
+        if abs(v) > best_v:
+            best_v = abs(v)
+            best_x = x
+        print('SOLID', path, i, count(x, TopAbs_FACE), count(x, TopAbs_EDGE), count(x, TopAbs_VERTEX),
+              int(BRepCheck_Analyzer(x).IsValid()), 'kinds=' + kinds(x), '%.6g' % (time.perf_counter() - t1), '%.12g' % v, flush=True)
+    if best_x is not None:
+        try:
+            b = Bnd_Box()
+            BRepBndLib.AddOptimal_s(best_x, b, False, False)
+            if not b.IsVoid():
+                p0, p1 = b.CornerMin(), b.CornerMax()
+                print('BBOX', path, '%.9g,%.9g,%.9g,%.9g,%.9g,%.9g' % (p0.X(), p0.Y(), p0.Z(), p1.X(), p1.Y(), p1.Z()), flush=True)
+        except Exception:
+            pass
+
+
 def main():
     mode = sys.argv[1]
+    if mode == 'load_batch':
+        for line in sys.stdin:
+            path = line.strip()
+            if not path:
+                continue
+            load_one(path)
+            print('END', path, flush=True)
+        return
     if mode == 'load':
-        path = sys.argv[2]
-        t0 = time.perf_counter()
-        try:
-            s = read(path)
-        except Exception as e:
-            print('LOAD', path, 'FAIL read_s', time.perf_counter() - t0, 'solids 0 shells 0', e)
-            return
-        sec = time.perf_counter() - t0
-        sol = items(s, TopAbs_SOLID)
-        print('LOAD', path, 'ok read_s %.6g' % sec, 'solids', len(sol), 'shells', count(s, TopAbs_SHELL), flush=True)
-        for i, x in enumerate(sol):
-            t1 = time.perf_counter()
-            v = volume(x)
-            print('SOLID', path, i, count(x, TopAbs_FACE), count(x, TopAbs_EDGE), count(x, TopAbs_VERTEX),
-                  int(BRepCheck_Analyzer(x).IsValid()), 'kinds=' + kinds(x), '%.6g' % (time.perf_counter() - t1), '%.12g' % v, flush=True)
+        load_one(sys.argv[2])
         return
     if mode == 'chain':
         body = build(sys.argv[2])
